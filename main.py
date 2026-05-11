@@ -12,36 +12,30 @@ def translate_english_to_hindi(text):
         return f"⚠️ Error during translation: {e}"
 
 
-with gr.Blocks(
-    title="English to Hindi Translator",
-    theme=gr.themes.Soft(
-        primary_hue="indigo",
-        secondary_hue="violet",
-        neutral_hue="slate",
-    ),
-    css="""
-        .gradio-container {
-            max-width: 860px !important;
-            margin: auto;
-        }
-        .title-block {
-            text-align: center;
-            padding: 1.5rem 0 0.5rem;
-        }
-        .title-block h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, #6366f1, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .title-block p {
-            color: #94a3b8;
-            margin-top: 0.25rem;
-        }
-        footer { display: none !important; }
-    """,
-) as demo:
+CSS = """
+    .gradio-container {
+        max-width: 860px !important;
+        margin: auto;
+    }
+    .title-block {
+        text-align: center;
+        padding: 1.5rem 0 0.5rem;
+    }
+    .title-block h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #6366f1, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .title-block p {
+        color: #94a3b8;
+        margin-top: 0.25rem;
+    }
+    footer { display: none !important; }
+"""
+
+with gr.Blocks(title="English to Hindi Translator") as demo:
 
     with gr.Column(elem_classes="title-block"):
         gr.HTML("""
@@ -67,7 +61,6 @@ with gr.Blocks(
                 placeholder="Hindi translation will appear here...",
                 lines=10,
                 max_lines=20,
-                show_copy_button=True,
             )
 
     with gr.Accordion("📝 Examples", open=False):
@@ -101,4 +94,12 @@ with gr.Blocks(
 
 
 if __name__ == "__main__":
-    demo.launch(share=False)
+    demo.launch(
+        share=True,
+        theme=gr.themes.Soft(
+            primary_hue="indigo",
+            secondary_hue="violet",
+            neutral_hue="slate",
+        ),
+        css=CSS,
+    )
